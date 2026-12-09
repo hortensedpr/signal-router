@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Router · inbound lead scoring with an agent review loop</title>
+<meta name="description" content="Demo by Hortense Duperray: score inbound visitors on ICP fit and intent, route them to the right sequence, let an AI agent draft the opener, and review it automatically before it reaches HubSpot.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--cor:#E0553A;--ind:#2F3E9E;--ink:#14172B;--line:#E3E5EE;--mut:#575C70;--soft:#F3F4FB}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--ind)}.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cor);font-weight:600}
+h1{font:600 clamp(30px,5vw,46px)/1.08 Fraunces,serif;margin:8px 0 10px}h2{font:600 22px/1.2 Fraunces,serif;margin:0 0 12px}
+.lead{color:var(--mut);max-width:760px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 26px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}.step b{display:block;font-size:13px;color:var(--ind)}.step span{font-size:13px;color:var(--mut)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:150px}.kpi b{font:600 24px Fraunces,serif;display:block}.kpi span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}tr.row{cursor:pointer}tr.row:hover,tr.row.on{background:var(--soft)}
+.co b{display:block}.co span{color:var(--mut);font-size:12px}
+.bar{height:6px;border-radius:4px;background:var(--line);width:90px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}.bar i{display:block;height:100%;background:var(--ind)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip.hot{background:var(--cor);color:#fff;border-color:var(--cor)}.chip.sdr{background:var(--ind);color:#fff;border-color:var(--ind)}.chip.nurture{color:var(--ind);border-color:var(--ind)}.chip.newsletter{color:var(--mut)}.chip.exclude{color:var(--mut);text-decoration:line-through}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:14px}
+.panel h3{font:600 20px Fraunces,serif;margin:0}.muted{color:var(--mut);font-size:13px}
+.sec{margin-top:14px}.sec h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+ul.r{margin:0;padding-left:18px;font-size:14px}
+.out{background:var(--soft);border-radius:10px;padding:12px;font-size:14px}
+.rv{margin-top:8px;font-size:13px;font-weight:600}.rv.pass{color:var(--ind)}.rv.flag{color:var(--cor)}
+button{font:600 14px Inter,sans-serif;border-radius:10px;padding:9px 14px;border:1px solid var(--ind);background:var(--ind);color:#fff;cursor:pointer}button.ghost{background:#fff;color:var(--ind)}button:disabled{opacity:.5;cursor:default}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+pre{background:var(--soft);border-radius:10px;padding:12px;overflow:auto;font-size:12px;max-height:260px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+footer{margin-top:30px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.panel{position:static}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kick">GTM engineering demo · fictitious data</div>
+  <h1>Signal Router</h1>
+  <p class="lead">Brief: <em>“route website visitors to sequences by intent”</em>. This tool scores each inbound visitor on ICP fit and buying intent, routes them to the right sequence, lets an AI agent draft the first line, and runs an automatic review before anything reaches the CRM.</p>
+</header>
+<div class="steps">
+  <div class="step"><b>1 · Score</b><span>Fit (size, industry, role) + intent (demo request, pricing, docs, recency), each out of 50.</span></div>
+  <div class="step"><b>2 · Route</b><span>AE call in 24h, SDR sequence, nurture, newsletter or exclude.</span></div>
+  <div class="step"><b>3 · Draft + review</b><span>The agent writes why-now and an opener; a reviewer rejects invented numbers and ungrounded claims.</span></div>
+  <div class="step"><b>4 · Eval + sync</b><span>Routing is checked against human labels in CI, then contacts are upserted to HubSpot.</span></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+  <div><table><thead><tr><th>Account</th><th class="hide-s">Fit</th><th class="hide-s">Intent</th><th>Score</th><th>Route</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <aside class="panel" id="panel"></aside>
+</div>
+<div class="box">
+  <h2>Eval: does the router agree with a human?</h2>
+  <div id="eval"></div>
+  <p class="note">This eval and the unit tests run on every push with GitHub Actions; the build fails below 85% agreement. Pull requests also get an AI review comment.</p>
+</div>
+<div class="box">
+  <h2>Sync to HubSpot</h2>
+  <p class="muted">Batch upsert of contacts by email, with the lead status set from the route.</p>
+  <div class="row2"><button id="hs">Preview / send to HubSpot</button></div>
+  <pre id="hsout" hidden></pre>
+</div>
+<footer>Built by <a href="https://v0-portfolio-hortensedpr.vercel.app/?lang=en">Hortense Duperray</a> with AI-assisted coding (Claude). All companies and people are fictitious. Live agent and HubSpot sync turn on when API keys are set on the server; otherwise the page runs in demo mode.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

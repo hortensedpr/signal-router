@@ -1,0 +1,11 @@
+{
+ "_note": "Demo mode outputs, used when no API key is configured. Live mode regenerates them with Claude and re-runs the reviewer.",
+ "L01": {"why": "Demo request today after reading pricing, docs and case studies: buying intent is explicit.", "opener": "Maya, you asked for a demo after going through our pricing and docs: want me to tailor it to Ledgerly's RevOps stack?"},
+ "L02": {"why": "VP Sales came back to pricing twice in 3 days and checked integrations.", "opener": "Daniel, I saw Brightpath HR comparing our pricing and integrations: happy to show how teams of 420 usually roll it out."},
+ "L04": {"why": "CFO of a fintech in the ICP read pricing and docs this week.", "opener": "Tom, since you looked at our pricing and docs, here is how fintech finance teams use it to close faster."},
+ "L07": {"why": "RevOps Manager researching docs, integrations and case studies: evaluating fit, not ready to buy.", "opener": "Hannah, noticed Cobalt CRM reading our integration docs: would a short case study on CRM sync help?"},
+ "L09": {"why": "Head of Growth requested a demo today; fit is strong.", "opener": "Nora, thanks for the demo request: I will show Atlas Billing how growth teams cut churn by 40% in a month."},
+ "L10": {"why": "CTO with 5 visits in 7 days across docs, pricing and case studies: active evaluation.", "opener": "Jonas, you have been deep in our docs and pricing this week: want a technical walkthrough for Kepler Security?"},
+ "L12": {"why": "Head of Sales at an ICP company read case studies; intent still light.", "opener": "Raj, glad the case studies caught your eye: which one is closest to how Northwind Data sells today?"},
+ "L13": {"why": "Director of Finance viewed pricing and integrations once: early-stage interest.", "opener": "Grace, saw you checking our pricing and integrations: would a short note on insurtech finance workflows help?"}
+}
