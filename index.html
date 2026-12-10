@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal Router · inbound lead scoring with an agent review loop</title>
 <meta name="description" content="Demo by Hortense Duperray: score inbound visitors on ICP fit and intent, route them to the right sequence, let an AI agent draft the opener, and review it automatically before it reaches HubSpot.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/fonts.css" rel="stylesheet">
 <style>
-:root{--bg:#fff;--cor:#E0553A;--ind:#2F3E9E;--ink:#14172B;--line:#E3E5EE;--mut:#575C70;--soft:#F3F4FB}
+:root{--bg:#fff;--cor:#E0553A;--cor-ink:#BD3F28;--ind:#2F3E9E;--ink:#14172B;--line:#E3E5EE;--mut:#575C70;--soft:#F3F4FB}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
 a{color:var(--ind)}.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang .lg{background:#fff;color:var(--ink);border:0;border-radius:0;padding:6px 12px;font-size:13px}.lang .lg.on{background:var(--ind);color:#fff}
-header .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cor);font-weight:600}
+header .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cor-ink);font-weight:600}
 h1{font:600 clamp(30px,5vw,46px)/1.08 Fraunces,serif;margin:8px 0 10px}h2{font:600 22px/1.2 Fraunces,serif;margin:0 0 12px}
 .lead{color:var(--mut);max-width:760px;font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 26px}
@@ -24,7 +23,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}tr.
 .co b{display:block}.co span{color:var(--mut);font-size:12px}
 .bar{height:6px;border-radius:4px;background:var(--line);width:90px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}.bar i{display:block;height:100%;background:var(--ind)}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-.chip.hot{background:var(--cor);color:#fff;border-color:var(--cor)}.chip.sdr{background:var(--ind);color:#fff;border-color:var(--ind)}.chip.nurture{color:var(--ind);border-color:var(--ind)}.chip.newsletter{color:var(--mut)}.chip.exclude{color:var(--mut);text-decoration:line-through}
+.chip.hot{background:var(--cor-ink);color:#fff;border-color:var(--cor-ink)}.chip.sdr{background:var(--ind);color:#fff;border-color:var(--ind)}.chip.nurture{color:var(--ind);border-color:var(--ind)}.chip.newsletter{color:var(--mut)}.chip.exclude{color:var(--mut);text-decoration:line-through}
 .panel{border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:14px}
 .panel h3{font:600 20px Fraunces,serif;margin:0}.muted{color:var(--mut);font-size:13px}
 .sec{margin-top:14px}.sec h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
