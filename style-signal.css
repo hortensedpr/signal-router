@@ -50,3 +50,23 @@ tr.row.on{background:#FFF3D1!important}
 footer{border-top:4px solid var(--ink)!important}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr!important;row-gap:22px!important}.steps::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Le tableau des départs (20/12) : lettres à palettes, fond nuit, signaux ===== */
+.board{background:#07152E;border-radius:14px;padding:16px 14px 10px;margin:22px 0 8px;color:#F4F1E6;box-shadow:0 30px 60px -30px rgba(7,21,46,.8),inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer;overflow:hidden}
+.bd-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.bd-title{font:900 clamp(26px,6vw,44px)/1 Overpass,sans-serif;letter-spacing:.02em;color:var(--amber)}
+.bd-clock{font:700 18px/1 Overpass,sans-serif;color:#9FB0D0}
+.bd-row{display:flex;align-items:center;gap:10px;padding:5px 2px}
+.bd-t{font:700 13px Overpass,sans-serif;color:var(--amber);width:42px;flex:none}
+.bd-co,.bd-to{display:flex;gap:2px}
+.bd-to{margin-left:auto}
+.fl{position:relative;display:inline-grid;place-items:center;width:clamp(13px,2.2vw,22px);height:clamp(20px,3.4vw,32px);background:linear-gradient(#18243C 0 50%,#111B30 50% 100%);border-radius:3px;font-style:normal;overflow:hidden;perspective:200px}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#04091A}
+.fl b{font:800 clamp(11px,1.9vw,19px)/1 Overpass,sans-serif;color:#F4F1E6}
+.fl.go b{animation:flap .12s ease-out}
+@keyframes flap{from{transform:rotateX(-90deg);transform-origin:50% 0;opacity:.4}}
+.bd-sig{width:12px;height:12px;border-radius:50%;background:#2A3550;flex:none;box-shadow:inset 0 0 0 2px #04091A}
+.bd-sig.hot{background:var(--cor);box-shadow:0 0 12px var(--cor)}.bd-sig.sdr{background:#1BC46A;box-shadow:0 0 12px #1BC46A}.bd-sig.nurture{background:var(--amber);box-shadow:0 0 12px var(--amber)}.bd-sig.newsletter{background:#7C8AA8}
+@media(max-width:620px){.bd-co .fl:nth-child(n+11),.bd-to .fl:nth-child(n+9){display:none}.bd-t{display:none}}
+.fl b{position:relative;z-index:1}.fl::after{opacity:.55}
+@media(max-width:620px){.bd-co .fl:nth-child(n+11),.bd-to .fl:nth-child(n+9){display:none}}
+@media(min-width:621px) and (max-width:1100px){.bd-co .fl:nth-child(n+15),.bd-to .fl:nth-child(n+13){display:none}}
