@@ -44,16 +44,18 @@ footer{margin-top:30px;font-size:13px;color:var(--mut);border-top:1px solid var(
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Signal Router">
 <link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/style-signal.css">
+<link rel="stylesheet" href="/mouv.css">
+<link rel="stylesheet" href="/aiguillage.css">
 <script src="/guide.js" defer></script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><div class="kick" data-i="kick">GTM engineering demo · fictitious data</div><div class="lang"><button class="lg" data-l="en">EN</button><button class="lg" data-l="fr">FR</button></div></div>
-  <h1>Signal Router</h1>
-  <p class="lead" data-i="lead"></p>
+  <div class="top"><h1>Signal Router</h1><div class="kick" data-i="kick">GTM engineering demo · fictitious data</div><div class="lang"><button class="lg" data-l="en">EN</button><button class="lg" data-l="fr">FR</button></div></div>
 </header>
-<section class="board" id="board" aria-hidden="true"></section>
+<section class="ag" id="voies"></section>
+<p class="lead" data-i="lead"></p>
 <div class="steps">
   <div class="step"><b data-i="s1t"></b><span data-i="s1"></span></div>
   <div class="step"><b data-i="s2t"></b><span data-i="s2"></span></div>
@@ -61,7 +63,7 @@ footer{margin-top:30px;font-size:13px;color:var(--mut);border-top:1px solid var(
   <div class="step"><b data-i="s4t"></b><span data-i="s4"></span></div>
 </div>
 <div class="kpis" id="kpis"></div>
-<div class="grid">
+<div class="grid" id="comptes">
   <div><table><thead><tr><th data-i="thA"></th><th class="hide-s" data-i="thF"></th><th class="hide-s" data-i="thI"></th><th>Score</th><th data-i="thR"></th></tr></thead><tbody id="rows"></tbody></table></div>
   <aside class="panel" id="panel"></aside>
 </div>
@@ -78,10 +80,10 @@ footer{margin-top:30px;font-size:13px;color:var(--mut);border-top:1px solid var(
 </div>
 <footer data-i="foot"></footer>
 </div>
-<link rel="stylesheet" href="/style-signal.css">
+<script src="/mouv.js"></script>
+<script src="/aiguillage.js"></script>
 <script type="module" src="app.js"></script>
 <script src="/motion.js" defer></script>
-<script src="/board.js" defer></script>
-<script src="/fx-kit.js" defer data-root=".wrap" data-split="header h1, .box h2" data-reveal=".kpi, .box, table" data-tilt=".kpi" data-cursor="tr.row, .board" data-cursor-label="Voir" data-accent="#D7261E"></script>
+<script src="/fx-kit.js" defer data-root=".wrap" data-split=".box h2" data-reveal=".kpi, .box, table" data-tilt=".kpi" data-accent="#2F3E9E"></script>
 </body>
 </html>

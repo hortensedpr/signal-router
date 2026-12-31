@@ -8,12 +8,12 @@ const PORT = 'https://www.hortenseduperray.com/';
 
 const T = {
   en: {
-    kick: 'GTM engineering demo · fictitious data',
+    kick: 'Demo, fictitious companies',
     lead: 'Brief: <em>“route website visitors to sequences by intent”</em>. This tool scores each inbound visitor on ICP fit and buying intent, routes them to the right sequence, lets an AI agent draft the first line, and runs an automatic review before anything reaches the CRM.',
-    s1t: '1 · Score', s1: 'Fit (size, industry, role) + intent (demo request, pricing, docs, recency), each out of 50.',
-    s2t: '2 · Route', s2: 'AE call in 24h, SDR sequence, nurture, newsletter or exclude.',
-    s3t: '3 · Draft + review', s3: 'The agent writes why-now and an opener; a reviewer rejects invented numbers and ungrounded claims.',
-    s4t: '4 · Eval + sync', s4: 'Routing is checked against human labels in CI, then contacts are upserted to HubSpot.',
+    s1t: '1. Score', s1: 'Fit (size, industry, role) + intent (demo request, pricing, docs, recency), each out of 50.',
+    s2t: '2. Route', s2: 'AE call in 24h, SDR sequence, nurture, newsletter or exclude.',
+    s3t: '3. Draft + review', s3: 'The agent writes why-now and an opener; a reviewer rejects invented numbers and ungrounded claims.',
+    s4t: '4. Eval + sync', s4: 'Routing is checked against human labels in CI, then contacts are upserted to HubSpot.',
     thA: 'Account', thF: 'Fit', thI: 'Intent', thR: 'Route',
     evalT: 'Eval: does the router agree with a human?',
     evalN: 'This eval and the unit tests run on every push with GitHub Actions; the build fails below 85% agreement. Pull requests also get an AI review comment.',
@@ -30,12 +30,12 @@ const T = {
     routes: { hot: ['AE call within 24h', 'Hot inbound'], sdr: ['SDR sequence', 'Use-case nurture (5 steps)'], nurture: ['Marketing nurture', 'Case-study drip'], newsletter: ['Newsletter only', 'Monthly newsletter'], exclude: ['Exclude', 'No outreach (job-seeker or non-buyer signal)'] },
   },
   fr: {
-    kick: 'Démo GTM engineering · données fictives',
+    kick: 'Démonstration, entreprises fictives',
     lead: 'Brief : <em>« orienter les visiteurs du site vers des séquences selon leur intention »</em>. L’outil note chaque visiteur entrant sur l’adéquation à la cible (ICP) et l’intention d’achat, l’oriente vers la bonne séquence, fait rédiger la première phrase du message par un agent IA, puis lance une relecture automatique avant que quoi que ce soit n’arrive dans le CRM.',
-    s1t: '1 · Noter', s1: 'Adéquation (taille, secteur, rôle) + intention (demande de démo, tarifs, documentation, récence), chacune sur 50.',
-    s2t: '2 · Orienter', s2: 'Appel commercial sous 24 h, séquence SDR, nurturing, newsletter ou exclusion.',
-    s3t: '3 · Rédiger + relire', s3: 'L’agent écrit le « pourquoi maintenant » et une accroche ; un relecteur rejette les chiffres inventés et les affirmations sans source.',
-    s4t: '4 · Évaluer + synchroniser', s4: 'L’orientation est comparée à des choix humains dans la CI, puis les contacts sont envoyés dans HubSpot.',
+    s1t: '1. Noter', s1: 'Adéquation (taille, secteur, rôle) + intention (demande de démo, tarifs, documentation, récence), chacune sur 50.',
+    s2t: '2. Orienter', s2: 'Appel commercial sous 24 h, séquence SDR, nurturing, newsletter ou exclusion.',
+    s3t: '3. Rédiger + relire', s3: 'L’agent écrit le « pourquoi maintenant » et une accroche ; un relecteur rejette les chiffres inventés et les affirmations sans source.',
+    s4t: '4. Évaluer + synchroniser', s4: 'L’orientation est comparée à des choix humains dans la CI, puis les contacts sont envoyés dans HubSpot.',
     thA: 'Compte', thF: 'Adéquation', thI: 'Intention', thR: 'Orientation',
     evalT: 'Évaluation : l’outil est-il d’accord avec un humain ?',
     evalN: 'Cette évaluation et les tests tournent à chaque mise à jour du code avec GitHub Actions ; la vérification échoue sous 85 % d’accord. Chaque proposition de modification reçoit aussi une relecture par IA.',
@@ -85,6 +85,7 @@ const bar = (v) => `<span class="bar"><i style="width:${v * 2}%"></i></span>${v}
 
 function render() {
   document.documentElement.lang = L;
+  const gb = document.querySelector('.top .gd-btn'); if (gb && window.GUIDE_CONF) gb.textContent = window.GUIDE_CONF.label[L];
   document.querySelectorAll('[data-i]').forEach((n) => { n.innerHTML = t(n.dataset.i); });
   document.querySelectorAll('.lg').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
   $('#kpis').innerHTML = [[leads.length, t('k1')], [counts.hot || 0, t('k2')], [`${ev.correct}/${ev.total}`, t('k3')], [flagged, t('k4')]]
@@ -95,6 +96,7 @@ function render() {
     <table><thead><tr><th>${t('thA')}</th><th>${t('router')}</th><th>${t('human')}</th></tr></thead><tbody>${ev.rows.filter((x) => !x.ok).map((x) => `<tr><td>${esc(x.company)}</td><td><span class="chip ${x.predicted}">${rl(x.predicted)[0]}</span></td><td><span class="chip ${x.expected}">${rl(x.expected)[0]}</span></td></tr>`).join('')}</tbody></table>
     <p class="note">${t('evalWhy')}</p>`;
   show(current);
+  window.Aiguillage.maj({ L, scored, t, tr, rl, show, brouillon: (id) => !!(live[id] || sample[id]) });
 }
 
 function show(id) {

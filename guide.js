@@ -1,5 +1,6 @@
 window.GUIDE_CONF = {slot:".top",
 before:".lang",
+lang:function(){var q=new URLSearchParams(location.search).get("lang"),s;try{s=localStorage.getItem("sr-lang")}catch(e){}return q||s||"en"},
 label:{"fr": "Comment ça marche", "en": "How it works"},
 t:{
  "fr": {
