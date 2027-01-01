@@ -55,3 +55,8 @@ tr.row:hover{background:var(--soft)!important}tr.row.on{background:#DDE3FB!impor
 @media(max-height:700px) and (max-width:899px){.ag-w{display:none}.ag-c{padding:14px 18px}.ag-j{margin-top:12px}.ag-b{margin-top:14px}}
 @media(max-width:430px){.top .gd-btn.gd-long{padding:10px 12px;font-size:15px}header h1{font-size:21px!important}.top{gap:8px}}
 @media(max-width:374px){.top .gd-btn.gd-long{padding:10px 9px}}
+
+/* la scène tient en moins d'un écran, les comptes suivent aussitôt (1/1/2027) */
+.ag{--mv-h:min(74svh,620px);--mv-min:520px}.kpis{margin:26px 0 22px}.mv-d .ag-t{display:none}
+@media(max-width:899px){.ag{--mv-h:min(calc(100svh - 190px),600px);--mv-min:500px}.kpis{grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.kpi b{font-size:30px!important}.kpi span{font-size:14px!important;line-height:1.25!important;display:block}}
+@media(max-width:480px){.grid,.grid>*{min-width:0;max-width:100%}.co b,.co span{overflow-wrap:anywhere}td,th{padding-left:6px!important;padding-right:6px!important}th:first-child,td:first-child{padding-left:12px!important}}

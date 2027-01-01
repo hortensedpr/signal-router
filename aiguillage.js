@@ -24,7 +24,7 @@ window.Aiguillage = (() => {
       vo.forEach((v, i) => { const p = P[i]; if (c.D) { v.style.left = p[6] + 16 + 'px'; v.style.top = p[7] + 'px'; } else { v.style.left = p[6] + 'px'; v.style.top = p[7] + 12 + 'px'; } });
     }
     c = scene(host, {
-      axe: 'y', n: L.length, nom: m.nom, pas: (c) => Math.max(360, c.H * .55),
+      axe: 'e', n: L.length, nom: m.nom,
       html: () => `<canvas class="ag-v" aria-hidden="true"></canvas>
 <ul class="ag-l">${V.map((r) => `<li><span class="ag-long">${esc(sr.rl(r)[0])}</span><span class="ag-court">${esc(m.c[r])}</span></li>`).join('')}</ul>
 <div class="ag-c mv-sur"><div class="ag-f">${L.map(({ lead: l, r }) => `<div class="ag-i"><h2>${esc(l.company)}</h2><p class="ag-r">${esc(l.contact)}, ${esc(l.role)}</p>

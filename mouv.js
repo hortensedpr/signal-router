@@ -1,13 +1,14 @@
 /* Mouv : le petit moteur des accueils en mouvement.
    Une scène = un geste relié au défilement (axe « y » : la page ; axe « x » : on fait glisser).
+   Axe « e » : des étapes, au bouton, au clavier ou en glissant de côté ; la page défile normalement.
    Le calcul s'arrête hors de l'écran ; « réduire les animations » donne une version sans inertie. */
 window.Mouv = (() => {
   const bor = (x) => Math.max(0, Math.min(1, x)), lis = (a) => a * a * (3 - 2 * a), mel = (a, b, k) => a + (b - a) * k;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   function scene(host, o) {
-    const y = o.axe === 'y', x = o.axe === 'x', c = { host, n: o.n, k: -1, s: o.depart || 0, v: 0, o };
-    let raf = 0, vu = true, t0 = 0, mort = false, repos = 0, dx, doigt = false, largeur = 0, ro = null;
+    const y = o.axe === 'y', x = o.axe === 'x', et = o.axe === 'e', c = { host, n: o.n, k: -1, s: o.depart || 0, v: 0, o };
+    let raf = 0, vu = true, t0 = 0, mort = false, repos = 0, dx, doigt = false, cible = o.depart || 0, gl = null, largeur = 0, ro = null;
     c.q = (s) => host.querySelector(s); c.qa = (s) => [...host.querySelectorAll(s)];
     c.calme = mq.matches;
     function batir() {
@@ -26,8 +27,8 @@ window.Mouv = (() => {
       if (x) { c.sc.firstElementChild.style.width = c.W + c.pas * (c.n - 1) + 'px'; const k = Math.max(0, c.k); if (!etait || Math.abs(c.sc.scrollLeft - k * c.pas) > c.pas) c.sc.scrollLeft = (etait ? k : Math.max(k, o.depart || 0)) * c.pas; }
     }
     c.haut = () => parseFloat(getComputedStyle(c.st).top) || 0;
-    const brut = () => y ? (c.haut() - host.getBoundingClientRect().top) / c.pas : x ? c.sc.scrollLeft / c.pas : 0;
-    c.va = (i, sec) => { i = Math.max(0, Math.min(c.n - 1, i)); const b = c.calme || sec ? 'auto' : 'smooth';
+    const brut = () => y ? (c.haut() - host.getBoundingClientRect().top) / c.pas : x ? c.sc.scrollLeft / c.pas : cible;
+    c.va = (i, sec) => { i = Math.max(0, Math.min(c.n - 1, i)); const b = c.calme || sec ? 'auto' : 'smooth'; if (et) { cible = i; if (sec) c.s = i; marche(); }
       if (x) c.sc.scrollTo({ left: i * c.pas, behavior: b });
       if (y) scrollTo({ top: scrollY + host.getBoundingClientRect().top - c.haut() + i * c.pas, behavior: b }); };
     c.passer = () => scrollTo({ top: scrollY + host.getBoundingClientRect().bottom - c.haut(), behavior: c.calme ? 'auto' : 'smooth' });
@@ -41,6 +42,10 @@ window.Mouv = (() => {
       sc.addEventListener('click', (e) => { if ((c.tire || 0) < 6 && o.clic) o.clic(c, e); });
       sc.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); c.va(c.k + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); c.va(e.key === 'Home' ? 0 : c.n - 1); } else if (e.key === 'Enter' && o.clic) o.clic(c, e); });
     }
+    // Étapes : un glissement de côté passe à la suivante, un glissement vertical laisse la page défiler.
+    const gPose = (e) => { gl = e.touches ? [e.touches[0].clientX, e.touches[0].clientY] : null; };
+    const gLeve = (e) => { if (!gl || o.glisse === false) return; const q = e.changedTouches[0], a = q.clientX - gl[0], b = q.clientY - gl[1]; gl = null; if (Math.abs(a) > 44 && Math.abs(a) > Math.abs(b) * 1.5) c.va(Math.round(cible) + (a < 0 ? 1 : -1)); };
+    const gTouche = (e) => { if (o.glisse === false || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); c.va(Math.round(cible) + d); } };
     // À l'arrêt, on se pose sur l'élément le plus proche, jamais entre deux.
     function poser() { if (mort || doigt || dx !== undefined || c.calme) return; const b = brut(), p = Math.round(b);
       if (b <= 0 || b >= c.n - 1 || Math.abs(b - p) < .015) return; if (y && o.libre) return; c.va(p); }
@@ -64,9 +69,10 @@ window.Mouv = (() => {
     const marche = () => { if (!raf && !mort) raf = requestAnimationFrame(image); };
     const io = new IntersectionObserver((e) => { vu = e[e.length - 1].isIntersecting; if (vu) marche(); }, { rootMargin: '80px' });
     const surMq = () => { c.calme = mq.matches; };
-    c.fin = () => { mort = true; cancelAnimationFrame(raf); clearTimeout(repos); io.disconnect(); ro && ro.disconnect(); removeEventListener('scroll', surDefil); removeEventListener('resize', surTaille); removeEventListener('touchstart', pose); removeEventListener('touchend', leve); removeEventListener('touchcancel', leve); document.removeEventListener('visibilitychange', marche); host.removeEventListener('click', clic); mq.removeEventListener('change', surMq); };
-    c.refaire = (n) => { c.n = o.n = n ?? c.n; batir(); marche(); };
+    c.fin = () => { mort = true; cancelAnimationFrame(raf); clearTimeout(repos); io.disconnect(); ro && ro.disconnect(); removeEventListener('scroll', surDefil); removeEventListener('resize', surTaille); removeEventListener('touchstart', pose); removeEventListener('touchend', leve); removeEventListener('touchcancel', leve); document.removeEventListener('visibilitychange', marche); host.removeEventListener('click', clic); host.removeEventListener('touchstart', gPose); host.removeEventListener('touchend', gLeve); host.removeEventListener('keydown', gTouche); mq.removeEventListener('change', surMq); };
+    c.refaire = (n) => { c.n = o.n = n ?? c.n; cible = Math.min(cible, c.n - 1); batir(); marche(); };
     c.mesurer = mesurer;
+    if (et) { host.addEventListener('touchstart', gPose, { passive: true }); host.addEventListener('touchend', gLeve, { passive: true }); host.addEventListener('keydown', gTouche); }
     batir(); io.observe(host); marche();
     addEventListener('scroll', surDefil, { passive: true }); addEventListener('resize', surTaille); addEventListener('touchstart', pose, { passive: true }); addEventListener('touchend', leve, { passive: true }); addEventListener('touchcancel', leve, { passive: true });
     document.addEventListener('visibilitychange', marche); host.addEventListener('click', clic); mq.addEventListener('change', surMq);
